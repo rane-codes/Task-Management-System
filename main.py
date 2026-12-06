@@ -1,5 +1,5 @@
 # Import functions from task_manager.task_utils package
-from task_manager.task_utils import (
+from task_utils import (
     add_task,
     mark_task_as_complete,
     view_pending_tasks,
@@ -26,11 +26,12 @@ def main():
         elif choice == "2":
             view_pending_tasks()
             try:
-                index = int(input("Enter the task number to mark as complete: "))
+                number = int(input("Enter the task number to mark as complete: "))
             except ValueError:
                 print("Error: Please enter a valid number.")
             else:
-                mark_task_as_complete(index)
+                # Tasks are shown starting at 1, but stored starting at 0
+                mark_task_as_complete(number - 1)
         elif choice == "3":
             view_pending_tasks()
         elif choice == "4":
